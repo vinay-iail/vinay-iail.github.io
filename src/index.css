@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f6f3ec;
+    color: #14201e;
+  }
+
+  .font-editorial {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-variation-settings: 'SOFT' 25, 'WONK' 0;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Warm Alabaster Drafting Paper (Light Header & Footer Bands) */
+.bg-drafting-light {
+  background-color: #f6f3ec;
+  background-image:
+    radial-gradient(rgba(20, 32, 30, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 32, 30, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 32, 30, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px, 72px 72px, 72px 72px;
+}
+
+/* Deep Slate-Graphite Drafting Field (Main Dark Editorial Band) */
+.bg-drafting-dark {
+  background-color: #111518;
+  background-image:
+    linear-gradient(to right, rgba(246, 243, 236, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 243, 236, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Warm Parchment Technical Schematic Plate inside Dark Project Cards */
+.bg-plate-cream {
+  background-color: #ebe4d5;
+  background-image:
+    linear-gradient(to right, rgba(20, 32, 30, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 32, 30, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Signature Editorial Terracotta Underline */
+.link-editorial {
+  text-decoration: underline;
+  text-decoration-color: #e05a3f;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.link-editorial:hover {
+  color: #e05a3f;
+  text-decoration-color: currentColor;
+}
+
+.link-editorial-dark {
+  text-decoration: underline;
+  text-decoration-color: #e05a3f;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.link-editorial-dark:hover {
+  color: #f4a261;
+  text-decoration-color: #f4a261;
+}
+
+/* SVG Schematic Stroke Draw Animation */
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: drawPath 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes traceReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-trace-in {
+  animation: traceReveal 240ms ease-out forwards;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
