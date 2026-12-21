@@ -51,7 +51,7 @@ export function AgentTraceDemo() {
         </div>
 
         <p className="text-xs leading-relaxed text-[#F6F3EC]/75">
-          Lessons learned shipping hybrid RAG, real-time ML pipelines, and multi-tenant backend APIs.
+          Lessons learned from shipping hybrid RAG, real-time ML pipelines, and multi-tenant backend APIs.
         </p>
 
         <div className="divide-y divide-[#F6F3EC]/14">

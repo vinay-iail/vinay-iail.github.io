@@ -27,7 +27,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-lg font-editorial text-xl leading-relaxed text-[#14201E]/85 sm:text-2xl">
-            AI &amp; Backend Engineer finishing an M.S. in Computer Science at{' '}
+            AI &amp; Backend Engineer with an M.S. in Computer Science from{' '}
             <a
               href={PROFILE.cmuUrl}
               target="_blank"
@@ -35,8 +35,8 @@ export function Hero() {
               className="link-editorial font-medium text-[#14201E]"
             >
               Central Michigan University
-            </a>
-            , previously building InsurTech OCR &amp; NLP pipelines at iAssist Innovations Labs.
+            </a>{' '}
+            and prior experience building InsurTech OCR &amp; NLP pipelines at iAssist Innovations Labs.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">

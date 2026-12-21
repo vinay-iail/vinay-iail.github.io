@@ -54,7 +54,7 @@ export function ProjectShowcase() {
                 </h2>
               </div>
               <span className="font-mono text-[11px] uppercase tracking-wider text-[#F6F3EC]/50">
-                Click any plate for full architecture dossier
+                Click any card for the full architecture dossier
               </span>
             </div>
           </div>

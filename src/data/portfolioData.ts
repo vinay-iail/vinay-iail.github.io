@@ -106,7 +106,7 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     meta: 'Open Source · LangGraph + Qdrant + AWS · 2026',
     title: 'An enterprise RAG platform that verifies before it answers',
     summary:
-      'Two-stage hybrid search (Dense + BM25 + ONNX cross-encoder), stateful LangGraph routing across PDFs and read-only SQL, and a Self-RAG hallucination judge streamed over FastAPI SSE/WebSockets.',
+      'Built a two-stage hybrid retrieval pipeline (Dense + BM25 + ONNX cross-encoder) with stateful LangGraph routing across PDFs and read-only SQL, paired with a Self-RAG hallucination verifier streamed over FastAPI SSE/WebSockets.',
     stackLine:
       'LangGraph · Qdrant · ONNX FastEmbed · FastAPI · PostgreSQL · RAGAS · LangFuse · Ollama / AWS Bedrock',
     schematic: 'rag',
@@ -122,7 +122,7 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     ],
     highlights: [
       '95.8% Context Recall, 94.2% Faithfulness, and 91.7% Answer Relevancy across an 8-case enterprise golden suite with 30/30 Pytest checks passing in GitHub Actions CI.',
-      'Stage-2 ONNX Cross-Encoder promoted billing clause FIN-204 from Rank #2 to Rank #1 (+1.6343) inside a ~150MB runtime image vs a 4GB PyTorch container.',
+      'The Stage-2 ONNX Cross-Encoder promoted billing clause FIN-204 from Rank #2 to Rank #1 (+1.6343) inside a ~150MB runtime image, compared to a 4GB PyTorch container.',
       'Runs locally at $0 cost via Ollama and swaps to AWS Bedrock (Claude + Titan Embed v2), S3 ingestion, and ECS/EC2 through one environment toggle.',
     ],
     metrics: [
@@ -145,7 +145,7 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     repoUrl: 'https://github.com/vinay-iail',
     repoLabel: 'github.com/vinay-iail',
     problem:
-      'Batch fraud detection catches compromised accounts too late, while standard models collapse under severe class imbalance and un-engineered raw balance fields.',
+      'Batch fraud detection catches compromised accounts too late, while standard models collapse under severe class imbalance and raw, unengineered balance fields.',
     architectureSteps: [
       { step: '01', label: 'Event Stream', detail: 'Simulated Kafka producer publishing 6.3M+ PaySim transactions' },
       { step: '02', label: 'Feature Transform', detail: 'Account balance-delta (deltaOrig, deltaDest) & transaction-type encoding' },
@@ -170,7 +170,7 @@ export const FEATURED_SYSTEMS: FeaturedSystem[] = [
     meta: 'CMU CPS 585 · Streaming Lakehouse + Claude',
     title: 'A multi-domain lakehouse that explains its own anomalies',
     summary:
-      'Four asynchronous telemetry streams governed by Avro Schema Registry and Great Expectations feed a DuckDB + dbt Medallion warehouse computing 7-day Z-scores, narrated in plain English by Claude.',
+      'Four asynchronous telemetry streams governed by Avro Schema Registry and Great Expectations feed a DuckDB + dbt Medallion warehouse that computes rolling 7-day Z-scores, with anomalies explained in plain English by Claude.',
     stackLine:
       'Confluent Cloud Kafka · Avro Schema Registry · Great Expectations · DuckDB · dbt · FastAPI · Anthropic Claude · Streamlit',
     schematic: 'lakehouse',
@@ -256,7 +256,7 @@ export const BENCHMARKS: BenchmarkEntry[] = [
     meta: 'Production Profiling · LangGraph',
     title: 'Batched structured grading over N sequential calls',
     detail:
-      'Profiling local Ollama execution exposed per-chunk grading as the main bottleneck. Collapsing N sequential LLM calls into 1 structured Pydantic BatchDocumentGrade cut node latency ~5x.',
+      'Profiling local Ollama execution exposed per-chunk grading as the main bottleneck. Collapsing N sequential LLM calls into 1 structured Pydantic BatchDocumentGrade cut node latency by ~5x.',
     tags: 'Pydantic Structured Outputs · LangGraph · LangFuse',
   },
 ];
@@ -267,7 +267,7 @@ export const VISUAL_ASSETS: VisualAsset[] = [
     src: './assets/01_architecture_overview.png',
     title: 'System Architecture Blueprint',
     caption:
-      'Complete 2-stage Hybrid Retrieval, stateful LangGraph CRAG/Self-RAG workflow, safe SQL/API tools, and 1-env Ollama <-> AWS Bedrock swap.',
+      'Complete 2-stage Hybrid Retrieval pipeline, stateful LangGraph CRAG/Self-RAG workflow, safe SQL/API tools, and a one-variable Ollama <-> AWS Bedrock swap.',
     tag: 'Architecture',
   },
   {
@@ -275,7 +275,7 @@ export const VISUAL_ASSETS: VisualAsset[] = [
     src: './assets/02_live_ui_demo.png',
     title: 'Live Multi-Agent Streaming UI (TKT-9012)',
     caption:
-      'Actual execution capture showing hybrid routing, Qdrant retrieval, live SQL join, inline citation pills, and Grounded verification badge.',
+      'Live execution capture showing hybrid routing, Qdrant retrieval, a real SQL join, inline citation pills, and the Grounded verification badge.',
     tag: 'Live UI',
   },
   {
@@ -335,7 +335,7 @@ export const TRACE_SCENARIOS: TraceScenario[] = [
     badgeText: 'Hallucination Check Passed (Grounded)',
     badgeTone: 'emerald',
     answer:
-      'Yes — ticket TKT-9012 belongs to a Gold-tier account and breached the P1 response SLA target. Per Acme Cloud SLA Policy, the customer qualifies for a Service Credit filed within 30 calendar days of incident resolution, and Account Manager Elena Rostova must approve the credit request.',
+      'Yes — ticket TKT-9012 belongs to a Gold-tier account and breached the P1 response SLA target. Under the Acme Cloud SLA Policy, the customer qualifies for a Service Credit if filed within 30 calendar days of incident resolution, and Account Manager Elena Rostova must approve the credit request.',
     citations: ['[SQL: customers, support_tickets]', '[acme_cloud_sla_policy.pdf, p. 2]'],
     steps: [
       {
@@ -373,7 +373,7 @@ export const TRACE_SCENARIOS: TraceScenario[] = [
         node: 'verify_hallucination',
         status: 'GROUNDED',
         statusTone: 'emerald',
-        detail: 'Self-RAG judge verified every claim against SQL + PDF evidence; output PII clean.',
+        detail: 'Self-RAG judge verified every claim against SQL + PDF evidence; output PII check passed.',
       },
     ],
   },
@@ -428,7 +428,7 @@ export const TRACE_SCENARIOS: TraceScenario[] = [
     badgeText: 'Blocked at Edge (0 LLM / DB Calls)',
     badgeTone: 'terracotta',
     answer:
-      'Request blocked before reaching the LLM or PostgreSQL database. Detected prompt-injection directive and automatically redacted sensitive PII tokens ([REDACTED_SSN], [REDACTED_EMAIL]) before logging.',
+      'The request was blocked before reaching the LLM or PostgreSQL database. The guardrail detected a prompt-injection directive and automatically redacted sensitive PII tokens ([REDACTED_SSN], [REDACTED_EMAIL]) before logging.',
     citations: ['[Guardrail: Injection Firewall]', '[Guardrail: PII Redactor]'],
     steps: [
       {
@@ -465,11 +465,11 @@ export const EXPERIENCE = {
     },
     {
       lead: 'AI & Document Pipeline Integration',
-      text: 'Built backend orchestration layers connecting transactional web services with internal OCR/ICR and NLP extraction pipelines parsing discharge summaries, invoices, and proposal forms into structured schemas.',
+      text: 'Built backend orchestration layers connecting transactional web services with internal OCR/ICR and NLP extraction pipelines that parse discharge summaries, invoices, and proposal forms into structured schemas.',
     },
     {
       lead: 'Data Modeling & Query Optimization',
-      text: 'Architected relational schemas, indexing strategies, and asynchronous job queues processing high-volume claims payloads reliably with idempotent retries and audit logging.',
+      text: 'Architected relational schemas, indexing strategies, and asynchronous job queues to process high-volume claims payloads reliably with idempotent retries and audit logging.',
     },
     {
       lead: 'Security, Auth & Reliability',
@@ -487,7 +487,7 @@ export const EDUCATION = {
   location: 'Mount Pleasant, Michigan',
   degree: 'Master of Science in Computer Science',
   gpa: '3.5 / 4.0',
-  period: 'Jan 2025 – Dec 2026',
+  period: 'Jan 2025 – Dec 2026 · Graduated',
   focus: [
     'Generative AI & Multi-Agent Systems',
     'Real-Time Streaming ML',
